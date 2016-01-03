@@ -46,10 +46,11 @@ cmdline.parse( args );
 myapp -install file0.txt
 
 ```java
-GABCmdLine.defineArgument("-install")
-     .setDescription("install something")
-     .setListener(installHandler)
-     .defineValue("file[0-9].txt").required();
+CmdLine cmdline = new CmdLine();
+cmdline.defineCommand("-install, !installFileName, :file[0-9].txt, #install something");
+
+cmdline.setCommandListener(listener);
+cmdline.parse( args );
 ```
 
 myapp -install=file1.txt
