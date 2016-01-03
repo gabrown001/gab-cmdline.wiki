@@ -1,0 +1,87 @@
+# Example usage of gab-cmdline
+
+```text
+ant [options] [target [target2 [target3] ...]]
+  Options: 
+  -help                  print this message
+  -projecthelp           print project help information
+  -version               print the version information and exit
+  -quiet                 be extra quiet
+  -verbose               be extra verbose
+  -debug                 print debugging information
+  -emacs                 produce logging information without adornments
+  -logfile <file>        use given file for log
+  -logger <classname>    the class which is to perform logging
+  -listener <classname>  add an instance of class as a project listener
+  -buildfile <file>      use given buildfile
+  -D<property>=<value>   use value for given property
+  -find <file>           search for buildfile towards the root of the
+                         filesystem and use it
+```
+
+```java
+CmdLine cmdline = new CmdLine();
+cmdline.defineCommand("-help, #print this message");
+cmdline.defineCommand("-projectHelp, #print project help information");
+
+cmdline.defineCommand("-version, #print the version information and exit");
+cmdline.defineCommand("-quiet, #be extra quiet");
+cmdline.defineCommand("-verbose, #be extra verbose");
+cmdline.defineCommand("-debug, #print debugging information");
+cmdline.defineCommand("-emacs, #produce logging information without adornments");
+cmdline.defineCommand("-logfile, !logFile, #use given file for log");
+cmdline.defineCommand("-logger, !logClass, #the class which is to perform logging");
+cmdline.defineCommand("-listener, !listenerClass, #add an instance of class as a project listener");
+cmdline.defineCommand("-buildfile, !buildFile, #use given buildfile");
+cmdline.defineCommand("-find, !buildFile, #search for buildfile towards the root of the filesystem and use it");
+
+Note:  The format of "-D<property>=<value>" is automatically supported.  If a -D<command>=<value> is seen on the command line, it is parsed and set in the System properties.  In addition, a command is created and sent to the listener.
+
+cmdline.setCommandListener(listener);
+cmdline.parse( args );
+```
+
+myapp -install file0.txt
+
+```java
+GABCmdLine.defineArgument("-install")
+     .setDescription("install something")
+     .setListener(installHandler)
+     .defineValue("file[0-9].txt").required();
+```
+
+myapp -install=file1.txt
+
+```java
+GABCmdLine.defineArgument("-install")
+     .setDescription("install something")
+     .setListener(installHandler).useEqualsValueDelimiter()
+     .defineValue("file[0-9].txt").required();
+```
+
+myapp -classpath=c:/myapps
+
+```java
+GABCmdLine.defineArgument("-classpath")
+     .setDescription("define the class path")
+     .setListener(installHandler).useEqualsValueDelimiter()
+     .defineValue("c:/\\w+").required();
+```
+
+myapp -implicit=class
+
+```java
+GABCmdLine.defineArgument("-implicit")
+     .setDescription("mark a class, interface or none as implicit.")
+     .setListener(installHandler).useEqualsValueDelimiter()
+     .defineValue("class|interface|none").required();
+```
+
+myapp -file=myfilename.txt
+
+```java
+GABCmdLine.defineArgument("-file")
+     .setDescription("the file name to load.")
+     .setListener(installHandler).useEqualsValueDelimiter()
+     .defineValue("\\w+.txt").required();
+```
