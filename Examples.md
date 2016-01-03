@@ -56,35 +56,39 @@ cmdline.parse( args );
 myapp -install=file1.txt
 
 ```java
-GABCmdLine.defineArgument("-install")
-     .setDescription("install something")
-     .setListener(installHandler).useEqualsValueDelimiter()
-     .defineValue("file[0-9].txt").required();
+CmdLine cmdline = new CmdLine();
+cmdline.defineCommand("-install, !installFileName, :file[0-9].txt, #install something");
+
+cmdline.setCommandListener(listener);
+cmdline.parse( args );
 ```
 
 myapp -classpath=c:/myapps
 
 ```java
-GABCmdLine.defineArgument("-classpath")
-     .setDescription("define the class path")
-     .setListener(installHandler).useEqualsValueDelimiter()
-     .defineValue("c:/\\w+").required();
+CmdLine cmdline = new CmdLine();
+cmdline.defineCommand("-classpath, !classpath, :c:/\\w+, #define the class path");
+
+cmdline.setCommandListener(listener);
+cmdline.parse( args );
 ```
 
 myapp -implicit=class
 
 ```java
-GABCmdLine.defineArgument("-implicit")
-     .setDescription("mark a class, interface or none as implicit.")
-     .setListener(installHandler).useEqualsValueDelimiter()
-     .defineValue("class|interface|none").required();
+CmdLine cmdline = new CmdLine();
+cmdline.defineCommand("-implicit, !implicit, :class|interface|none, #imark a class, interface or none as implicit.");
+
+cmdline.setCommandListener(listener);
+cmdline.parse( args );
 ```
 
 myapp -file=myfilename.txt
 
 ```java
-GABCmdLine.defineArgument("-file")
-     .setDescription("the file name to load.")
-     .setListener(installHandler).useEqualsValueDelimiter()
-     .defineValue("\\w+.txt").required();
+CmdLine cmdline = new CmdLine();
+cmdline.defineCommand("-file, !fileName, :\\w+.txt, #the file name to load.");
+
+cmdline.setCommandListener(listener);
+cmdline.parse( args );
 ```
