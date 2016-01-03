@@ -35,7 +35,7 @@ cmdline.defineCommand("-listener, !listenerClass, #add an instance of class as a
 cmdline.defineCommand("-buildfile, !buildFile, #use given buildfile");
 cmdline.defineCommand("-find, !buildFile, #search for buildfile towards the root of the filesystem and use it");
 
-Note:  The format of "-D<property>=<value>" is automatically supported.  
+Note:  The format of "-D<property>=<value>" is automatically supported and doesn't need to be defined.  
 If a -D<property>=<value> is seen on the command line, it is parsed and set 
 in the System properties.  In addition, a command is created and sent to the listener.
 
