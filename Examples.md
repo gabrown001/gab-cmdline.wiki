@@ -74,18 +74,18 @@ cmdline.parse( args );
 ```
 
 myapp -implicit=class
-(Using method chaining.)
 
 ```java
+// Using method chaining.
 CmdLine cmdline = new CmdLine();
 cmdline.defineCommand("-implicit, !implicit, :class|interface|none, #imark a class, interface or none as implicit.")
        .parse( args, listener );
 ```
 
 myapp -file=myfilename.txt
-(Using method chaining.)
 
 ```java
+// Using method chaining.
 CmdLine cmdline = new CmdLine();
 cmdline.defineCommand("-file, !fileName, :\\w+.txt, #the file name to load.")
        .parse( args, listener );
