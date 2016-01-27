@@ -74,6 +74,7 @@ cmdline.parse( args );
 ```
 
 myapp -implicit=class
+(Using method chaining.)
 
 ```java
 CmdLine cmdline = new CmdLine();
@@ -82,6 +83,7 @@ cmdline.defineCommand("-implicit, !implicit, :class|interface|none, #imark a cla
 ```
 
 myapp -file=myfilename.txt
+(Using method chaining.)
 
 ```java
 CmdLine cmdline = new CmdLine();
