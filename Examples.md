@@ -77,12 +77,14 @@ myapp -implicit=class
 
 ```java
 CmdLine cmdline = new CmdLine();
-cmdline.defineCommand("-implicit, !implicit, :class|interface|none, #imark a class, interface or none as implicit.").parse( args, listener );
+cmdline.defineCommand("-implicit, !implicit, :class|interface|none, #imark a class, interface or none as implicit.")
+       .parse( args, listener );
 ```
 
 myapp -file=myfilename.txt
 
 ```java
 CmdLine cmdline = new CmdLine();
-cmdline.defineCommand("-file, !fileName, :\\w+.txt, #the file name to load.").parse( args, listener );
+cmdline.defineCommand("-file, !fileName, :\\w+.txt, #the file name to load.")
+       .parse( args, listener );
 ```
