@@ -83,7 +83,14 @@ cmdline.defineCommand("-implicit, !implicit, :class|interface|none, #imark a cla
 ```
 
 myapp -file=myfilename.txt
-,or 
+
+```java
+// Using method chaining.
+CmdLine cmdline = new CmdLine();
+cmdline.defineCommand("-file, !fileName, :\\w+.txt, #the file name to load.")
+       .parse( args, listener );
+```
+
 myapp -file myfilename.txt
 
 ```java
