@@ -39,8 +39,7 @@ Note:  The format of "-D<property>=<value>" is automatically supported and doesn
 If a -D<property>=<value> is seen on the command line, it is parsed and set 
 in the System properties.  In addition, a command is created and sent to the listener.
 
-cmdline.setCommandListener(listener);
-cmdline.parse( args );
+cmdline.parse( args, listener );
 ```
 
 myapp -install file0.txt
@@ -67,9 +66,10 @@ myapp -classpath=c:/myapps
 
 ```java
 CmdLine cmdline = new CmdLine();
+cmdline.setCommandListener(listener);
+
 cmdline.defineCommand("-classpath, !classpath, :c:/\\w+, #define the class path");
 
-cmdline.setCommandListener(listener);
 cmdline.parse( args );
 ```
 
