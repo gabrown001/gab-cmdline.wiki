@@ -83,6 +83,8 @@ cmdline.defineCommand("-implicit, !implicit, :class|interface|none, #imark a cla
 ```
 
 myapp -file=myfilename.txt
+,or 
+myapp -file myfilename.txt
 
 ```java
 // Using method chaining.
