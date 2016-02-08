@@ -40,12 +40,12 @@ in the System properties.  In addition, a command is created and sent to the lis
 CmdLine.parse( args, listener );
 ```
 
-myapp -install file0.txt
+myapp --install file0.txt
 
 ```java
 CmdLine.setCommandListener(listener);
 
-CmdLine.defineCommand("-install, !installFileName, :file[0-9].txt, #install something");
+CmdLine.defineCommand("-i, --install, !installFileName, :file[0-9].txt, #install something");
 
 CmdLine.parse( args );
 ```
@@ -65,26 +65,23 @@ CmdLine.defineCommand("-classpath, !classpath, :c:/\\w+, #define the class path"
        .parse( args, listener );
 ```
 
-myapp -implicit=class
+myapp implicit=class
 
 ```java
-// Using method chaining.
-CmdLine.defineCommand("-implicit, !implicit, :class|interface|none, #imark a class, interface or none as implicit.")
+CmdLine.defineCommand("implicit, !implicit, :class|interface|none, #imark a class, interface or none as implicit.")
        .parse( args, listener );
 ```
 
-myapp -file=myfilename.txt
+myapp --file=myfilename.txt
 
 ```java
-// Using method chaining.
-CmdLine.defineCommand("-file, !fileName, :\\w+.txt, #the file name to load.")
+CmdLine.defineCommand("--file, !fileName, :\\w+.txt, #the file name to load.")
        .parse( args, listener );
 ```
 
-myapp -file myfilename.txt
+myapp file myfilename.txt
 
 ```java
-// Using method chaining.
-CmdLine.defineCommand("-file, !fileName, :\\w+.txt, #the file name to load.")
+CmdLine.defineCommand("f, file, filename, !fileName, :\\w+.txt, #the file name to load.")
        .parse( args, listener );
 ```
