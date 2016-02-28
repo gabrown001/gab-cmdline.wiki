@@ -1,5 +1,7 @@
 # Example usage of gab-cmdline
 
+## Example 1
+
 ```text
 ant [options] [target [target2 [target3] ...]]
   Options: 
@@ -39,9 +41,10 @@ in the System properties.  In addition, a command is created and sent to the lis
 
 CmdLine.parse( args, listener );
 ```
-
-myapp --install file0.txt
-
+## Example 2
+```text
+c:\> myapp --install file0.txt
+```
 ```java
 CmdLine.setCommandListener(listener);
 
@@ -50,37 +53,49 @@ CmdLine.defineCommand("-i, --install, !installFileName, :file[0-9].txt, #install
 CmdLine.parse( args );
 ```
 
-myapp -install=file1.txt
-
+## Example 3
+```text
+c:\> myapp -install=file1.txt
+```
 ```java
 CmdLine.defineCommand("-install, !installFileName, :file[0-9].txt, #install something")
        .setCommandListener(listener)
        .parse( args );
 ```
 
+## Example 4
+```text
 myapp -classpath=c:/myapps
-
+```
 ```java
 CmdLine.defineCommand("-classpath, !classpath, :c:/\\w+, #define the class path")
        .parse( args, listener );
 ```
 
-myapp implicit=class
-
+## Example 5
+```text
+c:\> myapp implicit=class
+```
 ```java
 CmdLine.defineCommand("implicit, !implicit, :class|interface|none, #imark a class, interface or none as implicit.")
        .parse( args, listener );
 ```
 
-myapp --file=myfilename.txt
-
+## Example 6
+```text
+c:\> myapp --file=myfilename.txt
+```
 ```java
 CmdLine.defineCommand("--file, !fileName, :\\w+.txt, #the file name to load.")
        .parse( args, listener );
 ```
 
-myapp file myfilename.txt
-
+## Example 7
+```text
+c:\> myapp f myfilename.txt
+c:\> myapp file myfilename.txt
+c:\> myapp filename myfilename.txt
+```
 ```java
 CmdLine.defineCommand("f, file, filename, !fileName, :\\w+.txt, #the file name to load.")
        .parse( args, listener );
